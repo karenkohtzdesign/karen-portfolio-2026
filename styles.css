@@ -123,6 +123,8 @@
     transform:rotate(45deg);border-radius:3px;
   }
 
+  .resume-btn{display:inline-block;margin:6px 0 22px;padding:12px 22px;border-radius:999px;background:var(--orange);color:#fff;font-weight:600;text-decoration:none}
+
   /* ---------- principles triad ---------- */
   .principles{padding:62px 0;background:var(--mist);border-bottom:1px solid var(--line)}
   .principles .lead{max-width:560px;margin-bottom:38px}
