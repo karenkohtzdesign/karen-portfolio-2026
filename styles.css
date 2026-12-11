@@ -124,6 +124,9 @@
   }
 
   .resume-btn{display:inline-block;margin:6px 0 22px;padding:12px 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+  .resume-btn{transition:background .2s ease,transform .2s ease}
+  .resume-btn:hover{background:var(--orange);transform:translateY(-2px)}
+  .resume-btn:focus-visible{background:var(--orange);outline:3px solid var(--ink);outline-offset:3px}
 
   /* ---------- principles triad ---------- */
   .principles{padding:62px 0;background:var(--mist);border-bottom:1px solid var(--line)}
@@ -136,6 +139,15 @@
   .pcard a.stretch{color:inherit;text-decoration:none}
   .pcard a.stretch::after{content:"";position:absolute;inset:0;border-radius:16px}
   .pcard .subtitle a{position:relative;z-index:1}
+  .pcard{transition:transform .2s ease,box-shadow .2s ease}
+  .pcard:has(.thumb:hover){transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(14,27,42,.45)}
+  .pcard::before{content:"";position:absolute;inset:0;border-radius:16px;background:rgba(14,27,42,.45);opacity:0;transition:opacity .2s ease;pointer-events:none}
+  .pcard:has(.thumb:hover)::before{opacity:1}
+  .thumb{position:relative;display:block;flex:1 0 auto;aspect-ratio:1080/1000;overflow:hidden;border-radius:10px}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+  .thumb::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(14,27,42,.45);opacity:0;transition:opacity .2s ease}
+  .thumb::after{content:"Read more";position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);padding:12px 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .2s ease;pointer-events:none}
+  .thumb:hover::before,.thumb:hover::after{opacity:1}
   #work .pcard h3{border-bottom:none;padding-bottom:0;margin-bottom:6px}
   #work .pcard .subtitle{margin-bottom:16px}
   .pcard .num{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--orange);letter-spacing:.08em}
@@ -216,6 +228,7 @@
   :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px}
 
   @media (max-width:860px){
+    .hero{padding-top:48px}
     .hero .wrap{grid-template-columns:1fr;gap:40px}
     .hero-copy .annot{position:static;margin-top:18px}
     .photo-frame{max-width:340px;margin-left:0}

@@ -97,6 +97,9 @@ img.screen,.annot img,.pair img,.phase img,.shots img{display:block;width:100%;h
 .src{font-size:15px;columns:2 22em;column-gap:36px;padding-left:1.1em}
 .src li{margin-bottom:6px;break-inside:avoid;overflow-wrap:anywhere}
 footer.end{background:var(--map);font:14px/1.5 Overpass,sans-serif;color:var(--muted)}
+.resume-btn{display:inline-block;padding:12px 22px;border-radius:999px;background:#0E1B2A;color:#fff;font:600 16px/1.2 Overpass,sans-serif;text-decoration:none;transition:background .2s ease,transform .2s ease}
+.resume-btn:hover{background:#EE6A0C;transform:translateY(-2px)}
+.resume-btn:focus-visible{background:#EE6A0C;outline:3px solid #0E1B2A;outline-offset:3px}
 .tablewrap{overflow-x:auto}
 .est{width:100%;border-collapse:collapse;font:15px/1.4 Overpass,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
 .est th,.est td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
@@ -134,15 +137,15 @@ footer.end{background:var(--map);font:14px/1.5 Overpass,sans-serif;color:var(--m
       <h1>I built my own production-data tools with Claude, then used them to rewrite how Delivery Tracker explains a shipment</h1>
       <p class="deck">Customers and associates open Delivery Tracker to answer one question: where is my order? The shipping events list was the hardest part of the page to read. It showed carrier jargon, repeated events and no hierarchy. I studied the problem from four directions: past research and escalations, interviews, a competitive benchmark and real production data. I built Claude skills to catalogue every tracker state and every carrier's event wording. Then I rewrote the events to ECC content standards with Claudette and put the rewrites into my shipping events mockups. Product's v1 shipping events rework reuses my research and designs.</p>
       <dl class="facts">
-        <div><dt>My role</dt><dd>UX Designer II, Delivery Tracker. Design lead for shipping events.</dd></div>
+        <div><dt>My role</dt><dd>UX Designer, Delivery Tracker. Design lead for shipping events.</dd></div>
         <div><dt>What I made</dt><dd>A competitive benchmark, a catalogue of 349 production-screen prototype frames, event files for 25 carriers, rewritten events and crawl / walk / run designs.</dd></div>
         <div><dt>How I researched</dt><dd>A literature review of past usability studies and escalations, stakeholder interviews, a 6-retailer benchmark and production data from BigQuery.</dd></div>
-        <div><dt>When</dt><dd>June to December 2026</dd></div>
+        <div><dt>When</dt><dd>August 2026</dd></div>
       </dl>
     </div>
     <figure>
       <div class="annot">
-        <img src="images/Design_SE_Run_AdjustedETA_Rewritten.png" width="1201" height="990" alt="My 'run' design for a FedEx parcel order: the stepper and item card stay on the page, and a Shipping Events drawer lists rewritten events by day, such as 'Your package is at the FedEx location that will deliver it', plus an exception that shows the original and new ETA. Sample data.">
+        <img src="images/Design_SE_Run_AdjustedETA_Rewritten.png" width="1201" height="990" alt="My final phase design for a FedEx parcel order: the stepper and item card stay on the page, and a Shipping Events drawer lists rewritten events by day, such as 'Your package is at the FedEx location that will deliver it', plus an exception that shows the original and new ETA. Sample data.">
         <span class="pin" style="left:50%;top:45.5%" aria-hidden="true">1</span>
         <span class="pin" style="left:78.5%;top:11.8%" aria-hidden="true">2</span>
         <span class="pin" style="left:80%;top:50.3%" aria-hidden="true">3</span>
@@ -156,13 +159,12 @@ footer.end{background:var(--map);font:14px/1.5 Overpass,sans-serif;color:var(--m
         <li><span><b>The customer's language:</b> carrier events rewritten in plain, active sentences ("Your package is out for delivery").</span></li>
         <li><span><b>Carrier handoff:</b> the carrier name and a tappable tracking number, never a bare number.</span></li>
       </ol>
-      <p class="note">My "run" design with the rewritten FedEx events, desktop customer view, one exception event (adjusted ETA). Sample data.</p>
     </figure>
   </div>
 </header>
 
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#role">My role</a><a href="#problem">The problem</a><a href="#research">Research</a><a href="#toolkit">My Claude toolkit</a><a href="#catalog">Production catalogue</a><a href="#carriers">Carrier events</a><a href="#rewrites">Rewrites</a><a href="#design">The design</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a><a href="#sources">Sources</a>
+  <a href="#role">My role</a><a href="#problem">The problem</a><a href="#research">Research</a><a href="#toolkit">My Claude toolkit</a><a href="#catalog">Production catalogue</a><a href="#carriers">Carrier events</a><a href="#rewrites">Rewrites</a><a href="#design">The design</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a>
 </div></nav>
 
 <main>
@@ -221,9 +223,8 @@ footer.end{background:var(--map);font:14px/1.5 Overpass,sans-serif;color:var(--m
     </div>
   </div>
   <figure style="margin-top:24px">
-    <figcaption>My problem board for the ECC + Tracker design crit: production screens annotated with what kept coming up</figcaption>
+    <figcaption>My problem board for the ECC + Tracker design crit: production screens annotated with common user complaints and questions.</figcaption>
     <a href="images/Research_SE_Problem_Board.png"><img class="screen" src="images/Research_SE_Problem_Board.png" width="2200" height="1237" alt="Slide titled The Problem: a phone and a desktop Delivery Tracker page for a delayed office-chair order, with sticky notes reading 'updated delivery date is not user-centric', 'updated delivery date 01:41am was read as saying 1:41 is the new delivery time', 'Do we need to know loaded onto delivery vehicle?', 'many repeated events' and 'Events don't come in the right order and don't match the status'. The customer's details are masked."></a>
-    <p class="note">ECC + Tracker Design Crit, August 2026. Customer details were masked in the original; I covered the tracker URL. Select the board to see it full size.</p>
   </figure>
 </div></section>
 
@@ -266,7 +267,6 @@ footer.end{background:var(--map);font:14px/1.5 Overpass,sans-serif;color:var(--m
   <div class="shots">
     <figure><a href="images/Research_SE_Benchmark_p04.png"><img src="images/Research_SE_Benchmark_p04.png" width="2019" height="1137" alt="Benchmark slide: Amazon's shipping events modal annotated with notes on reverse chronological order, passive voice, mixed tense, a time-zone note and a modal title that names the carrier."></a><figcaption>Amazon: annotated for order, tense, voice and how the carrier is named</figcaption></figure>
     <figure><a href="images/Research_SE_Benchmark_p10.png"><img src="images/Research_SE_Benchmark_p10.png" width="2019" height="1137" alt="Benchmark slide titled Reassurance-First Messaging: the typical pattern 'Order Placed, Order Received, Processed' next to Wayfair's 'Order is arriving on time'."></a><figcaption>Wayfair leads with reassurance: "Order is arriving on time"</figcaption></figure>
-    <figure><a href="images/Research_SE_Benchmark_p11.png"><img src="images/Research_SE_Benchmark_p11.png" width="2019" height="1137" alt="Benchmark slide titled 3rd Party Carrier Handoffs: Wayfair gives a clickable FedEx tracking link, while Best Buy shows an OnTrac tracking number with no link."></a><figcaption>Carrier handoffs: a direct link (Wayfair) versus a bare number (Best Buy)</figcaption></figure>
     <figure><a href="images/Research_SE_Benchmark_p12.png"><img src="images/Research_SE_Benchmark_p12.png" width="2019" height="1137" alt="Benchmark slide titled Implementation Ideas comparing two options, don't show shipping events at all or show them in a drawer or modal, with pros and cons for each."></a><figcaption>The two directions I put to the team, with pros and cons</figcaption></figure>
   </div>
   <div class="two" style="margin-top:20px">
@@ -488,31 +488,10 @@ footer.end{background:var(--map);font:14px/1.5 Overpass,sans-serif;color:var(--m
   </div>
 </div></section>
 
-<section class="band" id="sources"><div class="wrap">
-  <h2>Team and sources</h2>
-  <div class="credits">
-    <div><b>Karen Kohtz</b><br>UX Designer II, Delivery Tracker; design lead for shipping events</div>
-    <div><b>Claude Code, Claudette and my skills</b><br>Data pulls, capture and masking, carrier-event analysis, ECC standards checks</div>
-  </div>
-  <ul class="src">
-    <li>My competitive benchmark: "Shipping Events &amp; Tracking Experience", July 2026 (SharePoint: EnterpriseUX › Delivery Tracker › Research › Shipping Events › Shipping Events Benchmarking.pdf), including the feature comparison matrix and design recommendations.</li>
-    <li>EDX Research Roundtable deck, August 28, 2026 (CX Team › EDX UX › 2026 EDX Monthly Research Roundtable).</li>
-    <li>My problem board, ECC + Tracker Design Crit, August 2026.</li>
-    <li>"DT Shipping Event Clarity" discovery deck, June 2026 (CX Team › CX - Delivery Tracker › Discovery decks): 61 carriers, 57 event names, 134M descriptions; order WH33035790 escalation.</li>
-    <li>DT Unscheduled Shipping Events Rewrite spreadsheet, July 2026: 42 P44 status codes with UX and product comments.</li>
-    <li>Carrier-events files for 25 carriers, November 2026 (Developer/Practice/Carrier Event Files; Parcel and Big &amp; Bulky files also on SharePoint), e.g. estes-carrier-events.xlsx (3,223 shipments, Nov 2–3, 2026).</li>
-    <li>all-carriers-rewrite-priority.xlsx, December 1, 2026: 818 wordings (802 shown, 16 hidden), weekly lookups for the week of Oct 27, 2026 from tracking-api logs in BigQuery.</li>
-    <li>Figma "Iterative concepts and brainstorming" (koSTgOy8V2qqvqTRRAEw7V): page "DT Audit Q3-Q4 2026" (catalogue, 349 Proto frames counted Dec 4, 2026) and page "Shipping Events" (crawl / walk / run designs).</li>
-    <li>Figma "Learning-File" (A0CJ203d4hbKGccwJJDuzd), page 40: walk and run frames with the rewritten FedEx events, December 1, 2026.</li>
-    <li>My Claude Code session history, August 7 – December 1, 2026: dates for the toolkit timeline, the October 21 quote, the catalogue counts and the December 1 mockup update.</li>
-    <li>Interview recordings, August–September 2026 (Shipping Events Research folder). Names left out.</li>
-    <li>Confluence (DELVIS): "Updated Shipping Events UI" and "PRD: Shipping Event UI Rework", November 9, 2026.</li>
-    <li>Claude skills: ~/.claude/skills/dt-tracker-examples and ~/.claude/skills/dt-carrier-events; Claudette (ecc-comms-design-review).</li>
-  </ul>
-</div></section>
 </main>
 
-<footer class="band end"><div class="wrap">Karen Kohtz, UX Designer II, Enterprise Customer Communications (Delivery Tracker through November 2026). Interviewee names are left out, design screens use sample data, and customer details in production captures are masked.</div></footer>
+<footer class="band end"><div class="wrap" style="text-align:center"><a class="resume-btn" href="../../assets/Karen-Kohtz-Resume.pdf" target="_blank">View my resume</a></div></footer>
+
 
 <script>
 {
