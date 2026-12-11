@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karen Kohtz Design Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a senior UX interview case study that leads with the design, first person, exact
+   IDEA the design is the evidence: final screens up front, then what testing changed and why
+   PICTURE the final tracker screen, annotated with numbered pins like a delivery route's stops
+   COLOUR map-grey ground, tracker orange for pins and accents, slate blue second series
+   TYPE Overpass (highway-sign lettering) for display and labels + Source Serif 4 for reading
+   LAYOUT hero: title and deck beside the annotated final design; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121513);--ink:light-dark(#1b1d1a,#ecefe9);--muted:light-dark(#575d54,#a7aea2);--map:light-dark(#dfe4da,#1b201c);--route:light-dark(#d9520b,#ff7d33);--slate:light-dark(#2f5d7c,#8dbbd8);--rule:light-dark(#d5dad1,#2d332e);--panel:light-dark(#f2f4ef,#1a1e1b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,nav,figcaption,.facts,.bars,.note,.figs,.own,.pins,.kicker,.changes,.rounds,.phase b{font-family:Overpass,"Helvetica Neue",Arial,sans-serif}
+h1{font-size:clamp(34px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px;font-weight:800;text-wrap:balance;max-width:28ch}
+h3{font-size:17px;margin:22px 0 6px;font-weight:800}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit;text-decoration-color:var(--route);text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--map)}
+.conf{font:600 13px/1.3 Overpass,sans-serif;color:var(--muted);margin:0 0 18px}
+.deck{font-size:19px;max-width:60ch;margin-bottom:22px}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--route);margin:0 0 8px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);padding-top:14px;margin:0;font-size:15px;line-height:1.4}
+.facts dt{font-weight:800}
+.facts dd{margin:2px 0 14px;color:var(--muted)}
+nav{border-bottom:1px solid var(--rule);background:var(--bg);z-index:5}
+nav .wrap{display:flex;gap:6px 22px;overflow-x:auto;padding:12px max(5vw,16px);font-size:15px;font-weight:600;white-space:nowrap}
+nav a{text-decoration:none;color:var(--muted);flex:none;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline;text-decoration-color:var(--route)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{border-bottom:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.two.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ul.clean{margin:0 0 14px;padding-left:1.1em;max-width:66ch}
+ul.clean li{margin-bottom:6px}
+blockquote{margin:22px 0;padding:0 0 0 18px;border-left:3px solid var(--route);font-size:19px;line-height:1.5;max-width:60ch}
+blockquote footer{font:600 14px/1.4 Overpass,sans-serif;color:var(--muted);margin-top:8px}
+figure{margin:0}
+figcaption{font-size:16px;font-weight:800;margin-bottom:12px;line-height:1.3}
+.note{font-size:13px;line-height:1.45;color:var(--muted);margin-top:12px;max-width:72ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;border-top:2px solid var(--ink);margin-top:26px}
+.figs div{padding:12px 16px 4px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:800;color:var(--route);white-space:nowrap}
+.figs span{font-size:14px;color:var(--muted);line-height:1.35;display:block;margin-top:4px}
+.own h3{margin-top:0}
+.own ul{font-size:16px}
+img.screen,.annot img,.pair img,.phase img,.shots img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.annot{position:relative}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#d9520b;color:#fff;font:800 15px/30px Overpass,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff,0 1px 4px rgba(0,0,0,.35)}
+.pins{list-style:none;counter-reset:pin;margin:14px 0 0;padding:0;display:grid;gap:10px;font-size:15px;line-height:1.4}
+.pins li{counter-increment:pin;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.pins li::before{content:counter(pin);width:26px;height:26px;border-radius:50%;background:var(--route);color:var(--bg);font-weight:800;font-size:13px;display:grid;place-items:center}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.shots figcaption,.phase figcaption{font-size:15px;margin:10px 0 0}
+.pair{display:grid;grid-template-columns:minmax(0,1.73fr) minmax(0,1fr);gap:12px;align-items:start}
+.changes{list-style:none;margin:20px 0 0;padding:0;counter-reset:chg;display:grid;gap:0}
+.changes>li{counter-increment:chg;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:6px 28px;padding:18px 0;border-top:1px solid var(--rule)}
+.changes>li::before{content:counter(chg);width:34px;height:34px;border-radius:50%;border:3px solid var(--route);color:var(--route);font-weight:800;font-size:15px;display:grid;place-items:center}
+.changes h3{margin:4px 0 6px;font-size:18px}
+.changes .what{font-family:"Source Serif 4",Georgia,serif;font-size:16px}
+.changes .what p{margin:0 0 8px}
+.changes .heard{font-size:15px;line-height:1.45;background:var(--panel);border-radius:8px;padding:12px 14px;align-self:start}
+.changes .heard b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);margin-bottom:4px}
+.changes .heard q{font-family:"Source Serif 4",Georgia,serif;font-style:italic}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px;align-items:start}
+.phase b{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--route);margin-bottom:8px}
+.bars{display:grid;grid-template-columns:minmax(11em,1.4fr) minmax(0,2fr) 3.2em;gap:9px 12px;align-items:center;font-size:15px}
+.bars .track{height:22px;background:var(--panel)}
+.bars .fill{height:100%;background:var(--route);display:block}
+.bars.alt .fill{background:var(--slate)}
+.bars .v{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rounds{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.rounds li{position:relative;padding:34px 18px 0 0}
+.rounds li::before{content:"";position:absolute;top:8px;left:0;right:0;height:6px;background:var(--route);border-radius:3px}
+.rounds li::after{content:"";position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--route);box-shadow:0 0 0 4px var(--bg)}
+.rounds li:last-child::before{right:auto;width:22px}
+.rounds b{display:block;font-size:16px;font-weight:800}
+.rounds span{display:block;font-size:14px;color:var(--muted);line-height:1.4}
+.decide{border-left:3px solid var(--route);padding:4px 0 4px 18px;margin:18px 0}
+.decide h3{margin-top:0}
+.credits{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:4px 28px;font-size:15px;margin:0 0 20px}
+.credits div{padding:8px 0;border-top:1px solid var(--rule)}
+.src{font-size:15px;columns:2 22em;column-gap:36px;padding-left:1.1em}
+.src li{margin-bottom:6px;break-inside:avoid;overflow-wrap:anywhere}
+footer.end{background:var(--map);font:14px/1.5 Overpass,sans-serif;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.est{width:100%;border-collapse:collapse;font:15px/1.4 Overpass,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.est th,.est td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.est thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink)}
+.est .n{text-align:right;white-space:nowrap;padding-right:0;padding-left:14px}
+.est tr.lead td{font-weight:800}
+.est tr.lead td:last-child{color:var(--route)}
+@media(max-width:600px){.est thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.est,.est tbody,.est tr{display:block}.est tr{padding:8px 0;border-bottom:1px solid var(--rule)}.est td,.est .n{display:flex;justify-content:space-between;gap:12px;text-align:right;border:0;padding:3px 0}.est td::before{content:attr(data-label);font-weight:400;color:var(--muted);text-align:left}}
+@media(min-width:761px){.pins.cols2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 36px}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.rounds{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.rounds li:nth-child(2)::before{right:auto;width:22px}}
+@media(max-width:760px){.two,.two.wide{grid-template-columns:minmax(0,1fr)}.changes>li{grid-template-columns:44px minmax(0,1fr)}.changes .heard{grid-column:2}.phases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.deck{font-size:17px}.facts{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:minmax(0,1fr)}.pin{width:24px;height:24px;font-size:13px;line-height:24px}
+.bars{grid-template-columns:minmax(0,1fr) 3.2em}.bars .lab{grid-column:1/3;margin-bottom:-6px}.rounds{grid-template-columns:minmax(0,1fr)}.rounds li::before{right:auto;width:22px}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap hero">
+    <div>
+      <p class="conf">Internal use only. Design case study for interviews, based on my Figma files, Home Depot research documents (2025) and production captures.</p>
+      <p class="kicker">Associate Delivery Tracker</p>
+      <h1>I designed the associate map view, and the delivery details associates kept asking for</h1>
+      <p class="deck">Home Depot associates use the associate Delivery Tracker to answer "where is my order?" calls. Customers had a live map; associates didn't, and the details they needed lived in other systems. I led a design workshop with 20 people from across supply chain, designed the map view, Delivery Details and Site Details, tested them with associates across four rounds, and changed the designs based on what I saw. All three are in production.</p>
+      <dl class="facts">
+        <div><dt>My role</dt><dd>UX Designer II, Delivery Tracker. Design lead.</dd></div>
+        <div><dt>What I designed</dt><dd>Map view in three phases, Delivery Details, Site Details, a two-column page layout</dd></div>
+        <div><dt>How I tested</dt><dd>4 rounds of moderated usability testing with 22 associates</dd></div>
+        <div><dt>When</dt><dd>Spring to December 2025</dd></div>
+      </dl>
+    </div>
+    <figure>
+      <div class="annot">
+        <img src="images/Design_Final_OFD_ManagedPro.png" width="952" height="1340" alt="My final design of the associate Delivery Tracker for a managed Pro delivery out for delivery: Delivery Status card with a progress bar, 1 stop away and a See progress on a map! button; Route Details; Items in Order; tracking history; Order Number; a Delivery Details card with carrier, tracking number, vehicle, delivery type and services; and a Site Details card with site instructions, property type, security code, site hours, site conditions and 36-foot flatbed access. Sample data.">
+        <span class="pin" style="left:47.3%;top:26.9%" aria-hidden="true">1</span>
+        <span class="pin" style="left:90.3%;top:33.4%" aria-hidden="true">2</span>
+        <span class="pin" style="left:87.7%;top:53.1%" aria-hidden="true">3</span>
+        <span class="pin" style="left:94.5%;top:62.5%" aria-hidden="true">4</span>
+      </div>
+      <ol class="pins">
+        <li><span><b>Map button</b> in the Delivery Status card, matching the customer view.</span></li>
+        <li><span><b>Delivery Details:</b> carrier, tracking number, vehicle, delivery type and services, in one card.</span></li>
+        <li><span><b>Site Details:</b> the customer's site instructions.</span></li>
+        <li><span><b>Managed Pro site info:</b> property type, security code, site hours, site conditions and flatbed access.</span></li>
+      </ol>
+      <p class="note">My final design, managed Pro delivery out for delivery. Sample data.</p>
+    </figure>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#role">My role</a><a href="#why">Why</a><a href="#workshop">Workshop</a><a href="#design">The design</a><a href="#changes">What testing changed</a><a href="#map">The map</a><a href="#testing">How I tested</a><a href="#shipped">Shipped</a><a href="#next">Next: multishipment</a><a href="#reflection">Reflection</a><a href="#impact">Impact</a><a href="#sources">Sources</a>
+</div></nav>
+
+<main>
+<section class="band" id="role"><div class="wrap">
+  <h2>What I owned</h2>
+  <div class="two own">
+    <div>
+      <h3>I led</h3>
+      <ul class="clean">
+        <li><b>The design workshop</b> for the Associate Tracker and map view, with 20 people from across supply chain: product managers, senior product managers, staff designers and engineers.</li>
+        <li><b>The design:</b> two lo-fi blue-sky versions, then the high-fidelity map view, Delivery Details and Site Details, before and during out for delivery, for regular and managed Pro customers, with single and multiple items.</li>
+        <li><b>Usability testing:</b> the plans, scripts and synthesis for two blue-sky rounds, a high-fidelity round and a multishipment round.</li>
+        <li><b>Design changes from testing,</b> documented in my Figma file next to the final design.</li>
+        <li><b>The research that set direction:</b> interviews, a survey of 99 associates and a Kano study of 108.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>With partners</h3>
+      <ul class="clean">
+        <li>James Gregorie, Sr. Product Manager, owned the product spec and roadmap.</li>
+        <li>Jereme Magsaysay, Staff UX Designer, peer-reviewed my high-fidelity test plan.</li>
+        <li>Charles Sumner, tech lead, and the Delivery Tracker engineers built it.</li>
+      </ul>
+      <p>The research behind these designs, including how I used a Kano study to keep the map on the roadmap, is in <a href="associate-delivery-tracker-case-study-senior.html">my research case study</a>.</p>
+    </div>
+  </div>
+  <div class="figs">
+    <div><b>20</b><span>people in the design workshop I led</span></div>
+    <div><b>4</b><span>rounds of usability testing</span></div>
+    <div><b>22</b><span>associates in moderated sessions</span></div>
+    <div><b>9 of 9</b><span>found site instructions and site hours in my design</span></div>
+    <div><b>4.7/5</b><span>"easy to use," high-fidelity round</span></div>
+    <div><b>3</b><span>new sections in production</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="why"><div class="wrap two">
+  <div>
+    <p class="kicker">Why</p>
+    <h2>Associates needed one screen that answered the customer's question</h2>
+    <p>When a customer calls about a delivery, the associate has to answer fast: who's delivering it, where the truck is, and what the customer told the driver. Before this work, the associate tracker had no map, and carrier names, truck types and site instructions lived in other systems or were buried in order notes.</p>
+    <p>My research made the targets clear. Missing carrier names and tracking numbers were the top survey complaint, with 49 mentions. Associates' top map request was the number of stops left. And my Kano study showed associates would miss the map, and site instructions, if they weren't there.</p>
+  </div>
+  <blockquote>"If all this was in Delivery Tracker, I wouldn't need Order Up. I wouldn't need to click five buttons, you know, to get to this point… to see who the carrier [is]."<footer>Customer Solutions associate, testing my high-fidelity design, August 2025</footer></blockquote>
+</div></section>
+
+<section class="band" id="workshop"><div class="wrap">
+  <p class="kicker">The workshop</p>
+  <h2>I started by leading a design workshop with 20 people from across supply chain</h2>
+  <div class="two">
+    <p>Before I designed anything, I brought together 20 people from the supply chain space, including product managers, senior product managers, staff designers and engineers. Everyone gathered inspiration on moodboards from apps that already show drivers and deliveries, then sketched ideas in Crazy 8s rounds, presented them, and voted with five dots each.</p>
+    <p>Ideas that drew votes included site and delivery instructions, a way to contact the driver, the stops along a route, and driver details. They shaped my two blue-sky designs, and site instructions and interim stops made it all the way to the final design.</p>
+  </div>
+  <div class="shots">
+    <figure><a href="images/Design_Workshop_Moodboards.png"><img src="images/Design_Workshop_Moodboards.png" width="2000" height="1800" alt="Workshop moodboard board: each participant's examples from delivery and ride apps such as Uber, Lyft, Roadie, FedEx, Amazon and Domino's, with sticky notes like projected route and time, driver name and license plate, stop history, shows various stops, and contact driver."></a><figcaption>Moodboards: what Uber, Lyft, Roadie, FedEx, Amazon and others already do, with notes on what to borrow</figcaption></figure>
+    <figure><a href="images/Design_Workshop_Crazy8s_Voting.png"><img src="images/Design_Workshop_Crazy8s_Voting.png" width="1646" height="1806" alt="Crazy 8s round 1 board: photos of each participant's paper sketches of tracker and map ideas, with colored voting dots on the ideas people liked most, and one typed list: differentiate drop-offs and pickups, traffic info along the route, specific delivery and site instructions, and a contact driver button."></a><figcaption>Crazy 8s, round 1: everyone's sketches after presentations and dot voting</figcaption></figure>
+  </div>
+  <p class="note">Workshop boards from the Associate Tracker and map view design workshop I led, spring 2025. Select a board to see it full size.</p>
+</div></section>
+
+<section class="band" id="design"><div class="wrap">
+  <p class="kicker">The design</p>
+  <h2>Status on the left, the details associates look up on the right</h2>
+  <p>I organized the page into two columns. The left column follows the delivery: its status, route, items and tracking history. The right column holds what associates look up during a call: the order, Delivery Details and Site Details. The map opens from the Delivery Status card, the same place customers find it.</p>
+  <div class="shots">
+    <figure><img src="images/Design_Final_PreOFD.png" width="1024" height="890" alt="Final design before out for delivery: Delivery Status card with a stepper (Processed, Shipped, Out for Delivery, Delivered), Items in Order, tracking history, Order Number, Delivery Details with carrier, tracking number, vehicle, delivery type and Install and Haul Away services, and Site Details with site instructions. Sample data."><figcaption>Before it's out for delivery: the stepper, with Delivery Details and Site Details beside it</figcaption></figure>
+    <figure><img src="images/Design_Final_OFD_NonPro.png" width="1024" height="1440" alt="Final design out for delivery: Delivery Status card with a progress bar, 1 stop away and a See progress on a map! button, Route Details, Items in Order, tracking history, Order Number, Delivery Details and Site Details. Sample data."><figcaption>Out for delivery: progress bar, stops away and the map button</figcaption></figure>
+  </div>
+  <p class="note">My final designs in Figma (Delivery Tracker Stencil, Associate file), with sample data.</p>
+</div></section>
+
+<section class="band" id="changes"><div class="wrap">
+  <p class="kicker">What testing changed</p>
+  <h2>What I changed in the final design, and what I saw in testing</h2>
+  <p>After testing, I updated the design and wrote up every change in my Figma file. Here is each change, with what I saw in my August 2025 sessions with 9 associates.</p>
+  <ol class="changes">
+    <li>
+      <div class="what"><h3>A two-column layout</h3><p>I narrowed Items in Order and the tracking history to match the Delivery Status card, and set both columns in a vertical flex layout. That moved Delivery Details and Site Details up, beside the status.</p></div>
+      <div class="heard"><b>What I saw</b>Two Customer Solutions associates asked for delivery details higher on the page: <q>so when you're first looking at it, you can see it… near delivery status.</q> A Pro rep said order details could be less prominent.</div>
+    </li>
+    <li>
+      <div class="what"><h3>Carrier and tracking number moved into Delivery Details</h3><p>They used to sit in the Order Details card. I moved them into the new Delivery Details card, with the other facts about the delivery itself.</p></div>
+      <div class="heard"><b>What I saw</b>All 9 associates found the carrier, one after a second look. <q>A lot of times it takes me so much time to find out who the carrier is.</q></div>
+    </li>
+    <li>
+      <div class="what"><h3>A new Delivery Details card</h3><p>Tracking number, carrier name, truck type, delivery type and services, with a title style that matches the Order Details card.</p></div>
+      <div class="heard"><b>What I saw</b>All 9 found the truck type and 8 of 9 found the services. Associates said today they piece this together from several systems.</div>
+    </li>
+    <li>
+      <div class="what"><h3>A new Site Details card, with managed Pro info</h3><p>Site instructions for every delivery. For managed Pro customers I added property type (house, apartment, business, construction site or other), security code, site hours, flatbed access and site conditions.</p></div>
+      <div class="heard"><b>What I saw</b>All 9 found site instructions and site hours. <q>They shut down the job site at 1:30 in the afternoon and then nobody reads it… This is also kind of nice with the flatbed.</q></div>
+    </li>
+    <li>
+      <div class="what"><h3>The map button moved into the Delivery Status card</h3><p>Same place as the customer view, so associates and customers look in the same spot when they're on the phone together.</p></div>
+      <div class="heard"><b>What I saw</b>7 of 9 used the map to give a customer the truck's cross streets. <q>Anything that's orange I can click… 'see the progress on the map,' that was going for me.</q></div>
+    </li>
+    <li>
+      <div class="what"><h3>The map, designed in three phases</h3><p>Static, then showing the route, then showing interim stops. More in the next section.</p></div>
+      <div class="heard"><b>What I saw</b>7 of 8 preferred the plotted route. Several asked to see the stops before theirs: <q>having like little dots that would show you where the deliveries were prior.</q></div>
+    </li>
+    <li>
+      <div class="what"><h3>Collapsible cards and matching titles</h3><p>Delivery Details and Site Details collapse with a caret, and every card title now uses the same style as the Delivery Status and Order Details cards.</p></div>
+      <div class="heard"><b>What I saw</b>One associate suggested the secondary delivery details work <q>like a dropdown</q> so the key facts stand out.</div>
+    </li>
+  </ol>
+  <p class="note">Changes from my "Changes / Updates" notes in the final Figma design. Observations from my August 4–13, 2025 high-fidelity usability sessions (5 Pro inside-sales reps, 4 Customer Solutions associates).</p>
+</div></section>
+
+<section class="band" id="map"><div class="wrap">
+  <p class="kicker">The map</p>
+  <h2>I designed the map in three phases, each adding what associates asked for</h2>
+  <p>Each phase builds on the one before. I tested the first two side by side: associates watched a truck move and chose which map helped them more. Almost all chose the route, and an off-route truck didn't worry them. Several asked to see the stops before theirs, so the third phase adds interim stops and the stop count.</p>
+  <div class="phases">
+    <figure class="phase"><b>Phase 1 · Static</b><img src="images/Design_Map_Phase1_Static.png" width="453" height="465" alt="Map phase 1: the truck and the customer's home on a street map, with an arrival window card reading On its way. No route line."><figcaption>The truck and the customer's home, with the arrival window</figcaption></figure>
+    <figure class="phase"><b>Phase 2 · Route</b><img src="images/Design_Map_Phase2_Route.png" width="453" height="465" alt="Map phase 2: the same map with an orange plotted route from the truck to the customer's home."><figcaption>A plotted route from the truck to the home. 7 of 8 preferred it.</figcaption></figure>
+    <figure class="phase"><b>Phase 3 · Interim stops</b><img src="images/Design_Map_Phase3_InterimStops.png" width="669" height="684" alt="Map phase 3, final design: the route with an interim stop marker and an arrival card reading Arriving today between 12:00 and 1:00 P.M., 1 stop away, with a Close button."><figcaption>Interim stops on the route, and "1 stop away"</figcaption></figure>
+  </div>
+  <div class="two" style="margin-top:22px">
+    <blockquote>"I'd think that the drivers found either a quicker path or could be a road blockage… If the driver's moving towards the customer, but they're not following that path, I would assume that they're still heading to the customer."<footer>Customer Solutions associate, August 2025</footer></blockquote>
+    <p class="note" style="margin-top:22px">Phases 1 and 2 as tested in August 2025 (Options A and B). Phase 3 from my final design. Sample data.</p>
+  </div>
+</div></section>
+
+<section class="band" id="testing"><div class="wrap">
+  <p class="kicker">How I tested</p>
+  <h2>Four rounds of testing, from blue sky to multishipment</h2>
+  <ol class="rounds">
+    <li><b>Blue sky, round 1</b><span>May 21–23, 2025. 3 OSC associates.</span></li>
+    <li><b>Blue sky, round 2</b><span>June 4–6, 2025. 5 Pro Account Expediters.</span></li>
+    <li><b>High fidelity</b><span>August 4–13, 2025. 5 Pro inside-sales reps, 4 Customer Solutions associates.</span></li>
+    <li><b>Multishipment + map</b><span>December 1–5, 2025. 5 customer service reps.</span></li>
+  </ol>
+  <div class="two" style="margin-top:34px">
+    <figure>
+      <figcaption>In the high-fidelity round, associates found almost everything on the first try</figcaption>
+      <div class="bars" id="tasks"></div>
+      <p class="note">Associates completing each task in my August 2025 sessions, using real call scenarios: a grill delivery, a dishwasher with install and haul away, and a Pro sheetrock order to a construction site. Route preference: 8 associates asked.</p>
+    </figure>
+    <div>
+      <figure>
+        <figcaption>And rated it easy to use</figcaption>
+        <div class="bars alt" id="umux"></div>
+        <p class="note">UMUX-Lite, 1 = strongly disagree, 5 = strongly agree. Averages of 9 associates.</p>
+      </figure>
+      <blockquote>"Like 3 different screens to get the information that you had on the one screen… I would say it saves us time, and if the customer's on the phone with me, I can answer pretty much anything they're asking me off of that one screen."<footer>Pro inside-sales rep, August 2025</footer></blockquote>
+    </div>
+  </div>
+  <div class="decide">
+    <h3>What I didn't design for yet, and why</h3>
+    <p>Every associate wanted a way to reach the driver, and many wanted to update instructions after the order is placed. Neither was in scope for this release, so the readout called them out as the next opportunities instead of designing something we couldn't ship.</p>
+  </div>
+</div></section>
+
+<section class="band" id="shipped"><div class="wrap">
+  <p class="kicker">Shipped</p>
+  <h2>In production: the map view, Delivery Details and Site Details</h2>
+  <figure style="margin-top:20px">
+    <figcaption>The associate tracker today, with the pieces I designed</figcaption>
+    <div class="two wide">
+      <div class="annot">
+        <img src="images/DFS_2StopsAway_Assoc_WN79552122_single_details_desktop-1440x1090.png" width="1440" height="1090" alt="Production associate Delivery Tracker for a box truck delivery 2 stops away: a See progress on a map! button, a Delivery Details section and a Site Details section. The customer's last name and address are masked.">
+        <span class="pin" style="left:44.6%;top:31.9%" aria-hidden="true">1</span>
+        <span class="pin" style="left:90.3%;top:43.6%" aria-hidden="true">2</span>
+        <span class="pin" style="left:90.3%;top:72.6%" aria-hidden="true">3</span>
+      </div>
+      <div class="pair">
+        <div class="annot">
+          <img src="images/DFS_2StopsAway_Assoc_WN79552122_single_map-open_desktop-1440x1800.png" width="1440" height="1800" alt="Desktop associate Delivery Tracker with the map view open: a box truck marker, the customer's home pin, and a card reading Arriving Today Between 4:50 and 5:50 P.M., 2 stops away.">
+          <span class="pin" style="left:41.7%;top:18.3%" aria-hidden="true">4</span>
+          <span class="pin" style="left:75%;top:85.6%" aria-hidden="true">5</span>
+        </div>
+        <div class="annot">
+          <img src="images/DFS_2StopsAway_Assoc_WN79552122_single_map-open_mobile-375x812.png" width="375" height="812" alt="The same map view on a phone-width screen: truck marker, home pin, the arrival-window card with the progress bar, and a Close button.">
+          <span class="pin" style="left:77.3%;top:78.4%" aria-hidden="true">5</span>
+        </div>
+      </div>
+    </div>
+    <ol class="pins cols2">
+      <li><span><b>Map button</b> in the Delivery Status card, shown when the truck is two stops or fewer away.</span></li>
+      <li><span><b>Delivery Details:</b> carrier, tracking number, vehicle, delivery type, delivery window and services.</span></li>
+      <li><span><b>Site Details:</b> site instructions, property type, security code, site hours, site conditions and flatbed access.</span></li>
+      <li><span><b>Map view:</b> the truck's live position and the customer's home, on desktop and phone.</span></li>
+      <li><span><b>Progress bar:</b> the arrival window and stops away, at the bottom of the map.</span></li>
+    </ol>
+  </figure>
+  <p class="note">Order WN79552122, a box truck delivery from MDO 5880, captured December 3, 2026 at 5:11 PM MT (desktop) and 5:15 PM MT (phone). The customer's last name and address are masked.</p>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+  <p class="kicker">Next: multishipment</p>
+  <h2>Then I tested bringing multishipment orders and the map together</h2>
+  <p>Many orders arrive as several shipments: deliveries and pickups, on different days. The next iteration put every shipment on one associate tracker page, with the map, Delivery Details and Site Details for whichever shipment is selected. In December 2025 I tested it with five customer service reps who had used the tracker in the past week.</p>
+  <div class="two wide" style="margin-top:20px">
+    <div class="shots" style="margin-top:0">
+      <figure><img src="images/Design_Q4_Multishipment_OFD.png" width="1024" height="1740" alt="Multishipment associate tracker prototype: a list of seven shipment cards on the left, each with a status, type label and items; on the right, the selected shipment's status with a See progress on a map! button, Delivery Details, Site Details, Route Details and History. Sample data."><figcaption>Every shipment on one page, with details for the selected one</figcaption></figure>
+      <figure><img src="images/Design_Q4_Multishipment_Map.png" width="669" height="684" alt="Multishipment map view prototype: the map with the truck and home, an arrival card reading On its way to you, and an expandable row for Shipment 1 of 7 showing its items."><figcaption>The map shows which shipment it's tracking, with its items one click away</figcaption></figure>
+    </div>
+    <div>
+      <h3>What I found</h3>
+      <ul class="clean">
+        <li><b>Every rep</b> opened the map and found a shipment's items from it. Ease of use averaged 4.8 out of 5, and "meets my requirements" 5 out of 5.</li>
+        <li><b>4 of 5 preferred a shipment card without the work-order number.</b> Some Pro reps had asked for it, so I recommended surveying Pro and warehouse associates before removing it.</li>
+        <li><b>All 5 preferred pickup cards labeled with the fulfillment type,</b> such as BOPIS or BOSS. Reps who mentioned it preferred "pickup" to "will call."</li>
+        <li><b>Terminology differs across tools:</b> Order Up says "will call," HOME says BOPIS or BOSS, and Delivery Tracker says "pickup." I recommended aligning them.</li>
+        <li><b>One rep was briefly confused</b> by seeing many shipments at once. Since the others weren't, I recommended an in-app walkthrough at launch rather than a redesign.</li>
+      </ul>
+      <blockquote>One chat rep said checking everything on an order like this usually takes about 15 minutes, and estimated this view would save about 7.5.<footer>Customer service rep, December 2025</footer></blockquote>
+    </div>
+  </div>
+  <p class="note">Prototype screens from my Q4 2025 test (Assoc Map View Testing Prototype, multishipment page). Sample data.</p>
+</div></section>
+
+<section class="band" id="reflection"><div class="wrap two">
+  <div>
+    <h2>What I'd keep, and what I'd do differently</h2>
+    <h3>Keep</h3>
+    <ul class="clean">
+      <li>Testing with real call scenarios from the research, like a sheetrock order to a construction site, so tasks matched associates' day.</li>
+      <li>Testing design options side by side, like the route and no-route maps, to settle a design question quickly.</li>
+      <li>Writing down every design change next to the design itself.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Do differently</h3>
+    <ul class="clean">
+      <li><b>Plan for adoption from the start.</b> Two of nine associates didn't use the map for the cross-streets task, and one said she'd stick to her usual systems. I'd pair the launch with a walkthrough, as I later recommended for multishipment.</li>
+      <li><b>Start the driver-contact conversation earlier.</b> It was every associate's top request. Starting early with the teams that own driver data would have given it a better chance at the next release.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="impact"><div class="wrap">
+  <p class="kicker">Impact</p>
+  <h2>An estimated 245,000 associate hours a year, about $3.7 million</h2>
+  <p>The map view shipped in January 2026, Delivery Details and Site Details in February, and the live map on multishipment orders in March. No one has measured the savings yet: associate map clicks aren't tracked, and the associate tracker doesn't have Pendo. So I estimated the associate time the new sections free up, using associates' own time estimates from my research. It's an estimate, not a measured result.</p>
+  <div class="figs">
+    <div><b>~245,000</b><span>associate hours a year, conservative estimate</span></div>
+    <div><b>~$3.7M</b><span>a year in associate time, at $15 an hour</span></div>
+    <div><b>163,000</b><span>associates using the tracker each month (Enterprise UX estimate)</span></div>
+    <div><b>7.5 min</b><span>saved per lookup, a customer service rep's estimate</span></div>
+  </div>
+  <div class="two" style="margin-top:34px">
+    <div>
+      <h3>How I estimated it</h3>
+      <ul class="clean">
+        <li><b>Users:</b> 163,000 associates a month, Enterprise UX's planning estimate for Delivery Tracker in its Pendo budget. It isn't a measured count.</li>
+        <li><b>Lookups helped:</b> one per associate per month, where they'd otherwise call the distribution center or check another system. That's low: in my Kano study, 76 of 108 associates said they help with deliveries every day.</li>
+        <li><b>Time saved:</b> 7.5 minutes per lookup, a customer service rep's estimate in my December 2025 test.</li>
+        <li><b>Pay:</b> $15 an hour, Home Depot's US starting wage. The full cost of an associate's hour is higher, so this keeps the estimate low.</li>
+      </ul>
+      <p>That's 1.96 million lookups a year × 7.5 minutes, or about 245,000 hours. At $15 an hour, that's about $3.7 million a year.</p>
+    </div>
+    <blockquote>"This will save every store associate minimum 20 minutes time that it takes on the phone to call the MDO and the customer back to relay the information that we could all see at once…"<footer>Store associate, Kano survey, June 2025</footer></blockquote>
+  </div>
+  <figure style="margin-top:24px">
+    <figcaption>With more lookups or more time saved, the number grows quickly</figcaption>
+    <div class="tablewrap">
+      <table class="est">
+        <thead><tr><th scope="col">Scenario</th><th scope="col">Lookups helped, per associate</th><th scope="col" class="n">Minutes saved</th><th scope="col" class="n">Hours a year</th><th scope="col" class="n">Value a year</th></tr></thead>
+        <tbody>
+          <tr class="lead"><td data-label="Scenario">Conservative</td><td data-label="Lookups helped, per associate">1 a month</td><td class="n" data-label="Minutes saved">7.5</td><td class="n" data-label="Hours a year">~245,000</td><td class="n" data-label="Value a year">~$3.7M</td></tr>
+          <tr><td data-label="Scenario">Middle</td><td data-label="Lookups helped, per associate">1 a week</td><td class="n" data-label="Minutes saved">7.5</td><td class="n" data-label="Hours a year">~1.06M</td><td class="n" data-label="Value a year">~$16M</td></tr>
+          <tr><td data-label="Scenario">High</td><td data-label="Lookups helped, per associate">1 a week</td><td class="n" data-label="Minutes saved">20</td><td class="n" data-label="Hours a year">~2.8M</td><td class="n" data-label="Value a year">~$42M</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">All rows use 163,000 associates a month and $15 an hour. The 20 minutes comes from the store associate's Kano survey comment above. The middle and high rows stack more assumptions, so I lead with the conservative number.</p>
+  </figure>
+  <div class="decide">
+    <h3>What would make it a measured number</h3>
+    <p>Adding Pendo to the associate tracker would give a real count of associates and map clicks. Comparing calls to distribution centers before and after the February release would show the time saved directly.</p>
+  </div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+  <h2>Team and sources</h2>
+  <div class="credits">
+    <div><b>Karen Kohtz</b><br>UX Designer II, design lead</div>
+    <div><b>James Gregorie</b><br>Sr. Product Manager</div>
+    <div><b>Jereme Magsaysay</b><br>Staff UX Designer, peer review</div>
+    <div><b>Charles Sumner</b><br>Tech lead</div>
+  </div>
+  <ul class="src">
+    <li>Figma: Delivery Tracker (Stencil) – Associate, "Map, delivery, and site details" page, including my "Changes / Updates" notes</li>
+    <li>Figma: Assoc Map View Testing Prototype (August and December 2025 test pages)</li>
+    <li>Associate Map View-NearTerm-HiFidelity-Usability Script.docx (my test plan and script, August 2025)</li>
+    <li>Associate Map View Hifi near term usability testing - RainbowSpreadsheet.xlsx (session notes, August 2025)</li>
+    <li>Associate Map View Research.pdf: MVP design validation results, Q3 2025</li>
+    <li>Delivery Tracker Map + Multishipment Associate View V2.docx and Q4 AMV_UsabilityTesting_RainbowSpreadsheet.xlsx (December 2025)</li>
+    <li>Round 1 and Round 2 blue-sky usability scripts and rainbow spreadsheets (May–June 2025)</li>
+    <li><a href="https://thd.atlassian.net/wiki/spaces/DELVIS/pages/2836792701/Map+View+Usability+Testing">Map View Usability Testing</a> and <a href="https://thd.atlassian.net/wiki/spaces/DELVIS/pages/3066102095/Q4+2025+Multi-shipment+LiveTracking+Usability+Testing">Q4 2025 Multi-shipment + LiveTracking Usability Testing</a> (Confluence)</li>
+    <li>Production captures of the associate tracker, order WN79552122, December 3, 2026</li>
+    <li>Impact estimate: Enterprise UX's 2026.09.17 Pendo App Requests-MAU Breakdown.xlsx (Delivery Tracker monthly-user estimate), my Kano survey results (108 associates, June 2025) and <a href="https://corporate.homedepot.com/news/earnings/fourth-quarter-2022-wage-update">Home Depot's US starting wage update</a> (February 2023)</li>
+    <li>Release dates: Jira <a href="https://thd.atlassian.net/browse/DL-1761">DL-1761</a>, <a href="https://thd.atlassian.net/browse/DL-1914">DL-1914</a> and <a href="https://thd.atlassian.net/browse/DL-2283">DL-2283</a>; tracking gaps: <a href="https://thd.atlassian.net/wiki/spaces/DELVIS/pages/3003752496/Delivery+Tracker+Customer+Associate+Data+Needs">Delivery Tracker Customer &amp; Associate Data Needs</a> (Confluence)</li>
+    <li>Research background: <a href="associate-delivery-tracker-case-study-senior.html">my research case study</a></li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="band end"><div class="wrap">Karen Kohtz, UX Designer II, Delivery Tracker. Usability test participant names are left out, and design screens use sample data.</div></footer>
+
+<script>
+{
+const tasks=[["Find site instructions",9,9],["Find site hours (managed Pro)",9,9],["Find the truck type",9,9],["Find the carrier",9,9],["Find services (install, haul away)",8,9],["Use the map for cross streets",7,9],["Prefer the plotted route",7,8]];
+const umux=[["Easy to use",4.67,5],["Helps me track deliveries",4.89,5]];
+const bars=(rows,fmt)=>rows.map(([l,v,max])=>`<span class="lab">${l}</span><span class="track"><span class="fill" style="width:${(v/max*100).toFixed(1)}%"></span></span><span class="v">${fmt(v,max)}</span>`).join('');
+document.getElementById('tasks').innerHTML=bars(tasks,(v,m)=>`${v}/${m}`);
+document.getElementById('umux').innerHTML=bars(umux,v=>v.toFixed(1));
+}
+</script>
+</body>
+</html>
