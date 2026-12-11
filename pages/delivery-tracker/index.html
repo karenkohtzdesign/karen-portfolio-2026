@@ -55,6 +55,8 @@ figcaption{font-size:16px;font-weight:800;margin-bottom:12px;line-height:1.3}
 .figs div{padding:12px 16px 4px 0;border-bottom:1px solid var(--rule)}
 header .figs div{border-bottom:none}
 #role{border-bottom:none}
+.hero-figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;border-top:2px solid var(--route);padding-top:16px;margin:4px 0 28px}
+.hero-figs div{padding:0}
 .figs b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:800;color:var(--route);white-space:nowrap}
 .figs span{font-size:14px;color:var(--muted);line-height:1.35;display:block;margin-top:4px}
 .own h3{margin-top:0}
@@ -124,7 +126,16 @@ footer.end{background:var(--map);font:14px/1.5 Overpass,sans-serif;color:var(--m
       <p class="kicker">Associate Delivery Tracker</p>
       <h1>I redesigned Home Depot's internal delivery tracker to better support customer-facing associates</h1>
       <p class="subhead" style="font:600 clamp(18px,2.2vw,23px)/1.35 Overpass,'Helvetica Neue',Arial,sans-serif;color:var(--muted);max-width:60ch;margin:0 0 22px">... which reduced app-jumping, time on task, and ultimately saved Home Depot quite a lot of money.</p>
-      <p class="deck">Home Depot associates use the associate Delivery Tracker to answer "where is my order?" calls. Customers had a live map; associates didn't, and the details they needed lived in other systems. I led a design workshop with 20 people from across supply chain, designed the map view, Delivery Details and Site Details, tested them with associates across four rounds, and changed the designs based on what I saw. All three are in production.</p>
+      <h3 class="figs-title" style="font:800 18px/1.2 Overpass,'Helvetica Neue',Arial,sans-serif;margin:0 0 -8px">Estimates of time and money saved</h3>
+      <div class="figs hero-figs">
+        <div><b>7.5 min</b><span>saved per lookup, a customer service rep's estimate</span></div>
+        <div><b>163,000</b><span>associates using the tracker each month (Enterprise UX estimate)</span></div>
+        <div><b>~245,000</b><span>associate hours a year, conservative estimate</span></div>
+        <div><b>~$3.7M</b><span>a year saved, assuming associates are paid on average $15/hour</span></div>
+      </div>
+      <p class="deck">Home Depot call center associates are overwhelmed with calls that we dub "Wismo" or "Where is my order?" calls, and these cost us a lot. The tracker team set out to decrease the duration and number of those calls (many customers have to call back again after the first call does not resolve their issue) by providing associates who help customers with easier access to key information, and feature parity with customer views.</p>
+      <p class="deck">We had just rolled out the map view for customers, but the associate view did not have it, creating confusion and frustration for associates who had less information than customers did about deliveries. Additionally, there was additional information that associates needed to have easily accessible about deliveries that wasn't available at all on the tracker. That information, such as customer site instructions, carrier name, and tracking number, were all available across disparate apps, and associates were spending many extra minutes hunting down information across all the applications.</p>
+      <p class="deck">The research I did answered two questions. First, we validated whether associates really needed the map view. Second, we validated, prioritized and tested other features and designs that associates needed to help customers understand deliveries and resolve escalations.</p>
       <dl class="facts">
         <div><dt>My role</dt><dd>UX Designer, Delivery Tracker. Design lead for this project.</dd></div>
         <div><dt>What I designed</dt><dd>Map view in three phases, Delivery Details, Site Details, a two-column page layout</dd></div>
@@ -386,7 +397,7 @@ footer.end{background:var(--map);font:14px/1.5 Overpass,sans-serif;color:var(--m
   <p>Launched early 2026. No one has measured the savings yet: associate map clicks aren't tracked, and the associate tracker doesn't have Pendo. So I estimated the associate time the new sections free up, using associates' own time estimates from my research. It's an estimate, not a measured result.</p>
   <div class="figs">
     <div><b>~245,000</b><span>associate hours a year, conservative estimate</span></div>
-    <div><b>~$3.7M</b><span>a year in associate time, at $15 an hour</span></div>
+    <div><b>~$3.7M</b><span>a year saved, assuming associates are paid on average $15/hour</span></div>
     <div><b>163,000</b><span>associates using the tracker each month (Enterprise UX estimate)</span></div>
     <div><b>7.5 min</b><span>saved per lookup, a customer service rep's estimate</span></div>
   </div>
