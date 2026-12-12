@@ -164,7 +164,7 @@ footer.end{background:var(--map);font:14px/1.5 Overpass,sans-serif;color:var(--m
 </header>
 
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#role">My role</a><a href="#problem">The problem</a><a href="#research">Research</a><a href="#toolkit">My Claude toolkit</a><a href="#catalog">Production catalogue</a><a href="#carriers">Carrier events</a><a href="#rewrites">Rewrites</a><a href="#design">The design</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a>
+  <a href="#role">My role</a><a href="#problem">The problem</a><a href="#research">Research</a><a href="#toolkit">My Claude toolkit</a><a href="#catalog">Production catalogue</a><a href="#carriers">Carrier events</a><a href="#rewrites">Rewrites</a><a href="#design">The design</a><a href="#reflection">What shipped</a>
 </div></nav>
 
 <main>
@@ -450,42 +450,18 @@ footer.end{background:var(--map);font:14px/1.5 Overpass,sans-serif;color:var(--m
       <div class="heard"><b>Evidence</b>Benchmark: Lowe's gave each line item its own "Track Package" button for one shipment. On our tracker, one item with several tracking numbers floods the event list.</div>
     </li>
   </ol>
-  <p class="note">Designs in my Figma file "Iterative concepts and brainstorming", page Shipping Events, section "STH Parcel &amp; Big and Bulky" (crawl, walk and run rows), October–November 2026; walk and run with rewritten events in my "Learning-File", December 1, 2026. Sample data.</p>
 </div></section>
 
-<section class="band" id="outcome"><div class="wrap two">
-  <div>
-    <p class="kicker">Outcome</p>
-    <h2>Product's v1 shipping events rework is built on my research and designs</h2>
-    <p>In November 2026, the senior product manager wrote up the v1 "Shipping Event UI rework". It reuses the design work and research I completed, and lists the mocks as complete and approved. v1 starts where my crawl phase starts: a visual redesign of the events into a clearer timeline, with event descriptions for context.</p>
-    <p>The PRD puts event filtering in phase 2, after research into which events matter. My carrier files and rewrite ranking answer the problem statement's first open question: is there a full list of the events the tracker can receive? There is now, ranked by reach.</p>
-  </div>
-  <div>
-    <div class="decide">
-      <h3>What isn't measured yet</h3>
-      <p>v1 hasn't launched. The PRD calls it a judgment bet: tracker sessions can't be linked to calls, and CSAT can't be filtered to this component. Product will watch enterprise CSAT and contacts per order after launch and run follow-up interviews. I'm not claiming any impact number.</p>
-    </div>
-    <blockquote>"Existing design work and research (completed by Karen) are reused."<footer>"Updated Shipping Events UI", Delivery Tracker Confluence (DELVIS), November 9, 2026</footer></blockquote>
-  </div>
+<section class="band" id="reflection"><div class="wrap">
+  <h2>What shipped</h2>
+  <p>I left the Delivery Tracker team before this work could be developed, but I handed off the shipping events, prioritized so that my PM could decide how to best implement the most impactful changes, and the designs for the crawl, walk, and run pages to the incoming designer, who will proceed with usability testing.</p>
 </div></section>
 
-<section class="band" id="reflection"><div class="wrap two">
-  <div>
-    <h2>What I'd keep, and what I'd do differently</h2>
-    <h3>Keep</h3>
-    <ul class="clean">
-      <li><b>Looking at the real data myself.</b> The catalogue and carrier files settled debates that decks couldn't, like which wording customers actually see.</li>
-      <li><b>Turning methods into skills.</b> Each skill holds my rules, so the work can be repeated and handed off, which mattered when I moved to the ECC team in November.</li>
-      <li><b>Ranking rewrites by reach,</b> so the first fixes reach the most customers.</li>
-    </ul>
-  </div>
-  <div>
-    <h3>Do differently</h3>
-    <ul class="clean">
-      <li><b>Test the rewritten content with customers sooner.</b> Usability testing the content was one of my proposed next steps. I'd run a quick unmoderated test on the top 20 rewrites before handing off.</li>
-      <li><b>Build the event inventory first.</b> I benchmarked before I had the full carrier inventory. With the inventory first, I could have scoped "which events matter" alongside the benchmark.</li>
-    </ul>
-  </div>
+<section class="band" id="catalog-next"><div class="wrap">
+  <h2>What will happen with the catalog?</h2>
+  <p>The Delivery Tracker screens catalog I created is also a tool that I'm really proud to continue using in my new role on the Delivery Communications team. The feedback I've gotten has been overwhelmingly positive and enthusiastic: engineers, managers, PMs, and other designers on all the supply chain teams can use this tool to better understand the Delivery Tracker, which is essentially where all our supply chain processes culminate.</p>
+  <h3>Next steps:</h3>
+  <p>I still have more I want to do to make this tool even more useful. Next I will lead a workshop to help other UX designers onboard to BigQuery, create an internal app for them to pull and see example production orders (using Claude to vibe-code), and add a script that will refresh the catalog every 2 weeks, in alignment with our sprint cadences.</p>
 </div></section>
 
 </main>
